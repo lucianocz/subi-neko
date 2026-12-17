@@ -23,7 +23,7 @@ _SONG_STYLE_RE = re.compile(
     r"\b(op|ed|oped|song|insert|kara|karaoke|romaji|romanji|lyrics?)\d*\b",
     re.IGNORECASE,
 )
-_SIGN_STYLE_RE = re.compile(r"sign|title|caption|note|typeset|credit|logo", re.IGNORECASE)
+_SIGN_STYLE_RE = re.compile(r"sign|(?<!sub)title|caption|note|typeset|credit|logo", re.IGNORECASE)
 _TAG_BLOCK_RE = re.compile(r"\{[^}]*\}")
 _SPEAKER_LABEL_SEPARATOR_RE = re.compile(r"[-_]+")
 _SIGN_SPEAKER_RE = re.compile(

@@ -130,3 +130,17 @@ def test_no_content_is_ever_excluded_from_translation():
     for event_type, style, text in samples:
         content_type, _ = _classify_content_type(event_type, style, text)
         assert content_type in ("dialogue", "sign", "song", "karaoke", "other")
+
+
+@pytest.mark.parametrize("style", ["Subtitle", "Subtitle-Alt", "Subtitles"])
+def test_subtitle_style_name_is_not_misclassified_as_sign(style):
+    content_type, reason = _classify_content_type("dialogue", style, "Regular dialogue line.")
+    assert content_type == "dialogue"
+    assert reason is None
+
+
+@pytest.mark.parametrize("style", ["Title", "EpTitle", "MainTitle"])
+def test_title_style_names_remain_signs(style):
+    content_type, reason = _classify_content_type("dialogue", style, "Episode 1")
+    assert content_type == "sign"
+    assert reason == "style_name"
